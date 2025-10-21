@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 3: El CV para el Humano (Visual)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+        .slide {
+            transition: opacity 0.5s ease-in-out;
+            width: 100%;
+        }
+        .slide-content {
+            animation: fadeIn 0.8s ease-in-out;
+            position: relative;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-btn {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(129, 140, 248, 0.4);
+        }
+        .input-field {
+             background-color: #334155;
+             border: 1px solid #475569;
+             border-radius: 8px;
+             padding: 0.75rem;
+             color: white;
+             transition: all 0.2s ease-in-out;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px #38bdf844;
+        }
+        .prompt-box {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-left: 4px solid #f59e0b;
+            color: #cbd5e1;
+            border-radius: 8px;
+            padding: 1rem;
+            position: relative;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #475569;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .copy-btn:hover {
+            background-color: #64748B;
+        }
+        .help-btn {
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            background-color: #fbbf24;
+            color: #422006;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(251, 191, 36, 0.3);
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+        .help-btn:hover {
+            transform: scale(1.1);
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            pointer-events: none;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            background-color: #1e293b;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            transform: scale(0.95);
+            transition: transform 0.3s ease-in-out;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-4xl">
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-700 rounded-full h-2.5 mb-4">
+            <div id="progressBar" class="bg-sky-500 h-2.5 rounded-full" style="width: 0%; transition: width 0.5s ease-in-out;"></div>
+        </div>
+
+        <!-- Slides Container -->
+        <div id="slidesContainer" class="bg-slate-800 rounded-lg shadow-2xl p-6 md:p-10 relative min-h-[600px] flex items-center">
+            
+            <!-- Slide 1: Welcome -->
+            <div class="slide">
+                <div class="slide-content text-center">
+                    <button class="help-btn" data-slide="0">?</button>
+                    <span class="text-sky-400 font-semibold">Guía de Empleabilidad en IA</span>
+                    <h1 class="text-4xl md:text-5xl font-bold mt-2 mb-4">Módulo 3: El CV para el Humano</h1>
+                    <p class="text-slate-400 max-w-2xl mx-auto mb-8">Ya vencimos al robot. Ahora, toca impresionar al reclutador, quien le dedicará solo 7 segundos a tu hoja de vida. Aquí, el diseño sí importa. Crearemos un CV visualmente atractivo que sea fácil de leer y te haga ver como el profesional que eres.</p>
+                </div>
+            </div>
+
+            <!-- Slide 2: Design Principles -->
+            <div class="slide hidden">
+                <div class="slide-content w-full">
+                    <button class="help-btn" data-slide="1">?</button>
+                    <h3 class="text-2xl font-bold text-sky-400 mb-6 text-center">Diseño para No Diseñadores</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-slate-300">
+                        <div class="bg-slate-700/50 p-4 rounded-lg">
+                            <h4 class="font-bold text-white mb-2">Jerarquía Visual</h4>
+                            <p>Lo más importante (tu nombre, cargos) debe ser más grande y notorio. Guía el ojo del lector hacia lo que quieres que vea primero.</p>
+                        </div>
+                        <div class="bg-slate-700/50 p-4 rounded-lg">
+                            <h4 class="font-bold text-white mb-2">Espacio en Blanco</h4>
+                            <p>¡Deja que el contenido respire! Un CV amontonado es difícil de leer. El espacio en blanco da una sensación de orden y profesionalismo.</p>
+                        </div>
+                        <div class="bg-slate-700/50 p-4 rounded-lg">
+                            <h4 class="font-bold text-white mb-2">Consistencia</h4>
+                            <p>Usa la misma fuente para todos los títulos y la misma para todos los textos. Mantén los mismos tamaños y colores en todo el documento.</p>
+                        </div>
+                        <div class="bg-slate-700/50 p-4 rounded-lg">
+                            <h4 class="font-bold text-white mb-2">Color con Propósito</h4>
+                            <p>Elige uno o máximo dos colores profesionales (azules, grises, verdes) para resaltar títulos o detalles. Evita el "efecto arcoíris".</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3: Choosing a Template -->
+            <div class="slide hidden">
+                 <div class="slide-content w-full">
+                    <button class="help-btn" data-slide="2">?</button>
+                    <h3 class="text-2xl font-bold text-sky-400 mb-4 text-center">Taller Práctico: Elige tu Plantilla en Canva</h3>
+                     <p class="text-center text-slate-400 mb-6">Vamos a usar Canva.com. Es gratis y poderoso. Busca "Hoja de Vida Profesional" y elige una plantilla siguiendo estos consejos:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="border border-green-500 bg-green-900/20 p-4 rounded-lg">
+                            <h4 class="text-xl font-bold text-green-400 mb-2">✅ Qué Buscar</h4>
+                            <ul class="list-disc list-inside space-y-2 text-slate-300">
+                                <li>Diseños limpios y minimalistas.</li>
+                                <li>Tipografías claras y legibles.</li>
+                                <li>Buen uso de espacio en blanco.</li>
+                                <li>Estructura de una o dos columnas bien definidas.</li>
+                            </ul>
+                        </div>
+                        <div class="border border-red-500 bg-red-900/20 p-4 rounded-lg">
+                            <h4 class="text-xl font-bold text-red-400 mb-2">❌ Qué Evitar</h4>
+                            <ul class="list-disc list-inside space-y-2 text-slate-300">
+                                <li>Plantillas con tu foto ocupando media página.</li>
+                                <li>Iconos o barras para calificar habilidades.</li>
+                                <li>Colores muy llamativos o más de 2-3 colores.</li>
+                                <li>Fuentes difíciles de leer (cursivas, góticas).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Slide 4: Populate Template -->
+            <div class="slide hidden">
+                 <div class="slide-content w-full">
+                    <button class="help-btn" data-slide="3">?</button>
+                    <h3 class="text-2xl font-bold text-sky-400 mb-2">Poblando tu Plantilla</h3>
+                    <p class="text-slate-400 mb-4">Una vez elegida tu plantilla en Canva, es hora de darle vida. Abre tu "Documento Maestro" del Módulo 1 y con cuidado, copia y pega cada sección en el lugar correspondiente.</p>
+                    <textarea id="master_doc_input" rows="15" class="input-field w-full" placeholder="Puedes pegar aquí el contenido de tu Documento Maestro para tenerlo a mano..."></textarea>
+                </div>
+            </div>
+
+            <!-- NEW Slide 5: AI-Assisted Design -->
+            <div class="slide hidden">
+                <div class="slide-content w-full">
+                   <button class="help-btn" data-slide="4">?</button>
+                   <h3 class="text-2xl font-bold text-sky-400 mb-2">Opción PRO: Diseño Asistido por IA</h3>
+                   <p class="text-slate-400 mb-4">¿No te convence ninguna plantilla? Vamos a pedirle a Gemini que actúe como tu diseñador personal. Este prompt le pedirá que te dé un concepto de diseño único para que lo construyas en Canva.</p>
+                    <div class="prompt-box text-sm">
+                       <button class="copy-btn" onclick="copyDesignPrompt()">Copiar</button>
+                       <p class="font-bold">Actúa como un Diseñador Gráfico y experto en UX/UI especializado en crear hojas de vida de alto impacto para perfiles de tecnología en el mercado latinoamericano.</p>
+                       <p class="mt-2">Mi 'Documento Maestro', con todo el contenido, es el siguiente:</p>
+                       <div class="font-mono bg-slate-900 p-2 rounded my-2 text-sky-300 max-h-24 overflow-y-auto" id="prompt_master_doc">"[Tu Documento Maestro aparecerá aquí]"</div>
+                       <p>Tu tarea es generar el concepto de diseño para una hoja de vida visualmente atractiva, moderna y profesional en formato PDF de una sola página. No generes el CV, sino una descripción detallada para que yo pueda construirlo en una herramienta como Canva, incluyendo:</p>
+                       <ul class="list-disc list-inside my-2 space-y-1">
+                           <li><strong>Estructura y Layout:</strong> Describe la disposición (ej: dos columnas 70/30, encabezado, etc.) y dónde ubicar cada sección para una lectura óptima.</li>
+                           <li><strong>Paleta de Colores:</strong> Sugiere una paleta de 3 colores (principal, secundario, acento) con sus códigos HEX, justificando por qué proyectan una imagen tecnológica y seria.</li>
+                           <li><strong>Tipografía:</strong> Recomienda una combinación de dos fuentes de Google Fonts (una para títulos, una para texto) que sean modernas y legibles, con tamaños sugeridos.</li>
+                           <li><strong>Elementos Gráficos:</strong> Sugiere un uso sutil de elementos como líneas finas, íconos para contacto, o un fondo de color en una columna.</li>
+                       </ul>
+                       <p class="mt-2 text-yellow-300 font-bold">Importante: Basa el diseño 100% en la estructura de mi información real. El objetivo es presentar mi contenido de la mejor manera posible.</p>
+                   </div>
+               </div>
+           </div>
+
+            <!-- Slide 6: Review and Download -->
+            <div class="slide hidden">
+                 <div class="slide-content w-full">
+                    <button class="help-btn" data-slide="5">?</button>
+                    <h3 class="text-2xl font-bold text-sky-400 mb-4 text-center">Revisión Final y Descarga</h3>
+                    <p class="text-slate-400 mb-6 text-center">Antes de finalizar, haz esta lista de chequeo:</p>
+                    <ul class="space-y-4 max-w-md mx-auto">
+                        <li class="flex items-center bg-slate-700 p-3 rounded-lg"><input type="checkbox" class="h-5 w-5 mr-4 bg-slate-900 border-slate-500 text-sky-500 focus:ring-sky-500">¿Cabe todo en una página? (Máx. dos si es vital)</li>
+                        <li class="flex items-center bg-slate-700 p-3 rounded-lg"><input type="checkbox" class="h-5 w-5 mr-4 bg-slate-900 border-slate-500 text-sky-500 focus:ring-sky-500">¿Revisaste la ortografía 3 veces?</li>
+                        <li class="flex items-center bg-slate-700 p-3 rounded-lg"><input type="checkbox" class="h-5 w-5 mr-4 bg-slate-900 border-slate-500 text-sky-500 focus:ring-sky-500">¿El diseño es consistente y profesional?</li>
+                    </ul>
+                    <div class="text-center mt-8 bg-sky-900/50 text-sky-300 border border-sky-700 p-4 rounded-lg">
+                        <h4 class="font-bold">¡A Descargar!</h4>
+                        <p>En Canva, ve a <strong class="text-white">Compartir > Descargar</strong> y elige el tipo de archivo <strong class="text-white">"PDF para impresión"</strong> para la mejor calidad.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Slide -->
+            <div class="slide hidden">
+                <div class="slide-content text-center w-full">
+                    <button class="help-btn" data-slide="6">?</button>
+                    <h1 class="text-4xl font-bold mb-4 text-green-400">¡Tu CV de Alto Impacto está Listo!</h1>
+                    <p class="text-slate-300 text-lg max-w-2xl mx-auto mb-6">¡Felicitaciones! Ahora tienes una hoja de vida que no solo contiene información valiosa, sino que también es un placer de leer. Esta es tu mejor carta de presentación.</p>
+                    <img src="https://placehold.co/600x400/1e293b/38bdf8?text=Ejemplo+de+CV+Visual" alt="Ejemplo de Hoja de Vida Visual" class="rounded-lg mx-auto shadow-lg">
+                    <p class="mt-6 text-slate-400 font-semibold">Nombra el archivo: <strong>TuNombre_TuApellido_CV_Visual.pdf</strong></p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between mt-6">
+            <button id="prevBtn" class="bg-slate-600 hover:bg-slate-500 text-white font-bold py-2 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Anterior</button>
+            <button id="nextBtn" class="nav-btn text-white font-bold py-2 px-6 rounded-lg transition-colors">Siguiente</button>
+        </div>
+    </div>
+    
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal-overlay">
+        <div class="modal-content">
+            <h4 id="modalTitle" class="text-2xl font-bold text-yellow-400 mb-4"></h4>
+            <p id="modalText" class="text-slate-300"></p>
+            <button id="closeModalBtn" class="w-full mt-6 bg-yellow-500 hover:bg-yellow-400 text-yellow-950 font-bold py-2 px-4 rounded-lg">¡Entendido!</button>
+        </div>
+    </div>
+
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        const helpBtns = document.querySelectorAll('.help-btn');
+        const helpModal = document.getElementById('helpModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalText = document.getElementById('modalText');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        const helpContent = [
+            { title: "¡Ahora sí, a ponerlo bonito!", text: "¡Parce, qué chimba! Ya pasamos al celador (el robot ATS), ahora hay que descrestar en la fiesta. Esta es la versión que llevas a la entrevista o mandas por correo a un reclutador directamente. ¡Tiene que ser una hoja de vida que de gusto ver!" },
+            { title: "No Tiene que Ser un Picasso", text: "Tranquilo, no tienes que ser un diseñador de la Tadeo para esto. Solo sigue estas reglas básicas. Menos es más. Piense en apps como Rappi o Nequi, son sencillas pero se ven bien y son fáciles de usar. ¡Esa es la meta, que su hoja de vida sea fácil de 'usar' para el reclutador!" },
+            { title: "La 'Pinta' de su Hoja de Vida", text: "Piense que va a una entrevista en la Zona T. ¿Cómo iría vestido? ¿Elegante pero moderno, cierto? Así mismo tiene que ser su hoja de vida. Profesional, que se vea 'cara', pero sin ser extravagante ni 'levantado'. Canva es su mejor amigo para encontrar esa 'pinta' perfecta." },
+            { title: "El Relleno del 'Ajiaco'", text: "Este es el paso más de carpintería. Copiar y pegar la información del Documento Maestro. Tenga paciencia, asegúrese que todo quede bien alineado y se vea ordenado. Si algo no cabe, ¡resuma! Es mejor que se vea limpio y directo a que esté todo amontonado como un bus a las 6 p.m." },
+            { title: "¡El Toque del 'Chef'!", text: "¡Parce, esto es para los que quieren descrestar de verdad! En vez de usar una plantilla que usan otros 100, con este prompt le vamos a pedir a la IA que nos diseñe una 'pinta' única para nuestra hoja de vida. Le damos la información y nos devuelve el 'cómo' organizarla para que se vea una chimba. ¡Es como tener un diseñador personal!"},
+            { title: "El Visto Bueno Final", text: "Antes de mandar cualquier cosa, pídale a un amigo o a su mamá que le eche un ojo. Cuatro ojos ven más que dos. Un error de ortografía en este punto es como salir a la calle con la cremallera abajo. ¡Le quita toda la seriedad al asunto!" },
+            { title: "¡Listo para la Foto!", text: "¡Lo logró! Ya tiene las dos armas secretas: el CV para el robot y el CV para deslumbrar al que entrevista. ¡Está listo para la guerra! Guarde bien este PDF, es su carta de presentación al mundo. ¡Felicitaciones!" }
+        ];
+
+        function showSlide(index) {
+            slides.forEach((slide) => slide.classList.add('hidden'));
+            if(slides[index]) {
+                slides[index].classList.remove('hidden');
+            }
+        }
+
+        function updateUI() {
+            const progressPercentage = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+            prevBtn.disabled = currentSlide === 0;
+
+            if (currentSlide === 4) { // AI Design slide
+                const masterDocText = document.getElementById('master_doc_input').value;
+                document.getElementById('prompt_master_doc').innerText = masterDocText || "[Pega tu Documento Maestro en el paso anterior]";
+            }
+
+            if (currentSlide === totalSlides - 1) {
+                nextBtn.classList.add('hidden');
+            } else {
+                 nextBtn.classList.remove('hidden');
+            }
+        }
+
+        function copyDesignPrompt() {
+            const buttonElement = event.target;
+            const promptBox = buttonElement.parentElement;
+            const masterDocContent = document.getElementById('prompt_master_doc').innerText;
+            
+            let textToCopy = promptBox.innerText.replace(buttonElement.innerText, '').trim();
+            textToCopy = textToCopy.replace("[Tu Documento Maestro aparecerá aquí]", masterDocContent);
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = buttonElement.innerText;
+                buttonElement.innerText = '¡Copiado!';
+                setTimeout(() => {
+                    buttonElement.innerText = "Copiar";
+                }, 2000);
+            });
+        }
+
+        function openHelpModal(slideIndex) {
+            const content = helpContent[slideIndex];
+            if (content) {
+                modalTitle.innerText = content.title;
+                modalText.innerText = content.text;
+                helpModal.classList.add('active');
+            }
+        }
+
+        function closeHelpModal() {
+            helpModal.classList.remove('active');
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+                updateUI();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+                updateUI();
+            }
+        });
+
+        helpBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const slideIndex = parseInt(btn.getAttribute('data-slide'));
+                openHelpModal(slideIndex);
+            });
+        });
+
+        closeModalBtn.addEventListener('click', closeHelpModal);
+        helpModal.addEventListener('click', (e) => {
+            if (e.target === helpModal) {
+                closeHelpModal();
+            }
+        });
+
+        // Initial setup
+        showSlide(currentSlide);
+        updateUI();
+    </script>
+</body>
+</html>
+
